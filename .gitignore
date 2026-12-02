@@ -1,0 +1,8 @@
+dist/
+.check/
+node_modules/
+.*-tmp.html
+.f64.png
+.og.png
+.frame.jpg
+.gymos-*.png
