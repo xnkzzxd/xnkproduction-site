@@ -283,7 +283,7 @@ function videoSec() {
     ${sectionHead(V).replace('<h2>', '<h2 id="vid-h">')}
     <div class="reel rv" ${C.site.showreelId ? `data-yt="${h(C.site.showreelId)}"` : ''}>
       <div class="reel-frames" aria-hidden="true">${reel}</div>
-      <div class="reel-ui"><span class="mono"><span class="dot"></span>${C.site.showreelId ? 'SHOWREEL' : t(V.reelSoon, '')}</span><span class="mono">XNK · 2023—${C.site.year}</span></div>
+      <div class="reel-ui"><span class="mono"><span class="dot"></span>${C.site.showreelId ? 'SHOWREEL' : t(V.reelSoon, '')}</span><span class="mono">XNK · 2022—${C.site.year}</span></div>
     </div>
     <div class="vid-grid">
       ${V.items.map((v) => `<button type="button" class="vid rv" data-yt="${v.id}" aria-label="${h(id(V.play))}: ${h(v.title)}">

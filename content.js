@@ -72,7 +72,7 @@ export default {
     { n: '30+', label: { id: 'video dipublikasikan', en: 'videos published' } },
     { n: '10', label: { id: 'situs & sistem dibangun', en: 'sites & systems built' } },
     { n: '3', label: { id: 'coach memakai XNK Coach', en: 'coaches on XNK Coach' } },
-    { n: '2023', label: { id: 'mulai berkarya', en: 'building since' } },
+    { n: '2022', label: { id: 'mulai berkarya', en: 'building since' } },
   ],
 
   apps: {
@@ -235,8 +235,8 @@ export default {
         en: 'Yandura Jizdan spent 15 years as an athlete: national champion in pencak silat and aerobic gymnastics, a certified pencak silat coach and a national athletics judge.',
       },
       {
-        id: 'Sambil kuliah Pendidikan Jasmani di Unsoed, ia mendirikan XNK tahun 2023 sebagai studio video. Sejak 2025 ia melatih klien personal di Purwokerto, lalu menulis sendiri aplikasi yang ia butuhkan. Aplikasi itu sekarang dipakai coach dan gym lain.',
-        en: 'While studying Physical Education at Unsoed, he started XNK in 2023 as a video studio. Since 2025 he has trained personal clients in Purwokerto, then wrote the apps he needed himself. Other coaches and gyms now run on them.',
+        id: 'Sambil kuliah Pendidikan Jasmani di Unsoed, ia mendirikan XNK tahun 2022 sebagai studio video. Sejak 2025 ia melatih klien personal di Purwokerto, lalu menulis sendiri aplikasi yang ia butuhkan. Aplikasi itu sekarang dipakai coach dan gym lain.',
+        en: 'While studying Physical Education at Unsoed, he started XNK in 2022 as a video studio. Since 2025 he has trained personal clients in Purwokerto, then wrote the apps he needed himself. Other coaches and gyms now run on them.',
       },
     ],
     quote: {
@@ -246,8 +246,8 @@ export default {
     founderLink: { id: 'Instagram pendiri', en: "Founder's Instagram" },
     timeline: [
       { year: '2009', text: { id: 'Mulai berlatih dan bertanding sebagai atlet', en: 'Starts training and competing as an athlete' } },
-      { year: '2022', text: { id: 'Pelatih pencak silat, mulai kuliah Pendidikan Jasmani Unsoed', en: 'Pencak silat coach, starts Physical Education at Unsoed' } },
-      { year: '2023', text: { id: 'XNK lahir sebagai studio video · mulai melatih calisthenics', en: 'XNK starts as a video studio · begins coaching calisthenics' } },
+      { year: '2022', text: { id: 'XNK lahir sebagai studio video · pelatih pencak silat · mulai kuliah Pendidikan Jasmani Unsoed', en: 'XNK starts as a video studio · pencak silat coach · starts Physical Education at Unsoed' } },
+      { year: '2023', text: { id: 'Juara 2 senam virtual tingkat nasional · mulai melatih calisthenics', en: '2nd place in national virtual gymnastics · begins coaching calisthenics' } },
       { year: '2024', text: { id: 'Video untuk LIDM nasional · situs dan sistem untuk usaha lokal', en: 'Film for the national LIDM · sites and systems for local businesses' } },
       { year: '2025', text: { id: 'Personal trainer sejak Januari · XNK Coach dan XNK Gym OS', en: 'Personal trainer since January · XNK Coach and XNK Gym OS' } },
       { year: '2027', text: { id: 'Pindah rumah ke xnkproduction.com', en: 'Moving home to xnkproduction.com' } },
