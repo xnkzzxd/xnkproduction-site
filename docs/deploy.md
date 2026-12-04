@@ -1,16 +1,25 @@
 # Deploy to Cloudflare Pages and switch the domain
 
-## Status
+## Status (2026-12-04)
 
-- [x] Site built and pushed to `xnkzzxd/xnkproduction-site`, branch `main`
-- [ ] Connect the repo in Cloudflare Pages (step 1)
-- [ ] Check the site on `*.pages.dev`
-- [ ] Add `xnkproduction.web.id` to Cloudflare, keep `admin` / `owner` / `member` (step 3.1–3.2)
-- [ ] Change nameservers at idwebhost (step 3.3)
-- [ ] Add custom domains `xnkproduction.web.id` + `www` in Pages (step 3.4)
-- [ ] Final check of the four addresses (step 3.5)
+- [x] Site pushed to `xnkzzxd/xnkproduction-site`, branch `main`
+- [x] Cloudflare Pages project `xnkproduction-site`, connected to GitHub (every push to `main` deploys)
+- [x] Live at https://xnkproduction-site.pages.dev
+- [x] Zone `xnkproduction.web.id` added to Cloudflare (status: pending until nameservers change)
+- [x] Custom domains `xnkproduction.web.id` and `www.xnkproduction.web.id` attached to the Pages project
+- [ ] DNS records in the Cloudflare zone (dashboard → xnkproduction.web.id → DNS → Records):
 
-DNS was re-checked on 2026-12-04 and is still as in the table below.
+  | Type | Name | Target | Proxy |
+  | --- | --- | --- | --- |
+  | CNAME | `admin` | `jiz-dan.github.io` | **DNS only** (scan set it to Proxied: change it) |
+  | CNAME | `owner` | `jiz-dan.github.io` | **DNS only** (add) |
+  | CNAME | `member` | `jiz-dan.github.io` | **DNS only** (add) |
+  | CNAME | `@` | `xnkproduction-site.pages.dev` | Proxied (add if Pages did not create it) |
+  | CNAME | `www` | `xnkproduction-site.pages.dev` | Proxied (add if Pages did not create it) |
+
+- [ ] At idwebhost, change the nameservers to **`kate.ns.cloudflare.com`** and **`mitchell.ns.cloudflare.com`**
+- [ ] Wait for the zone to show **Active**, then check `xnkproduction.web.id`, `www.`, `admin.`, `owner.`, `member.`
+- [ ] Roll the API token and the R2 access key that were pasted in chat
 
 ## 1. Connect the repo (one time, about 2 minutes)
 
