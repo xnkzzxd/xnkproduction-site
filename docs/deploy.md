@@ -1,5 +1,17 @@
 # Deploy to Cloudflare Pages and switch the domain
 
+## Status
+
+- [x] Site built and pushed to `xnkzzxd/xnkproduction-site`, branch `main`
+- [ ] Connect the repo in Cloudflare Pages (step 1)
+- [ ] Check the site on `*.pages.dev`
+- [ ] Add `xnkproduction.web.id` to Cloudflare, keep `admin` / `owner` / `member` (step 3.1–3.2)
+- [ ] Change nameservers at idwebhost (step 3.3)
+- [ ] Add custom domains `xnkproduction.web.id` + `www` in Pages (step 3.4)
+- [ ] Final check of the four addresses (step 3.5)
+
+DNS was re-checked on 2026-12-04 and is still as in the table below.
+
 ## 1. Connect the repo (one time, about 2 minutes)
 
 1. Cloudflare dashboard → **Workers & Pages** → **Create** → **Pages** → **Connect to Git**.
@@ -7,7 +19,7 @@
 3. Framework preset **None**. Build command `node tools/build.mjs`. Build output directory `dist`.
 4. Save and deploy. You get `xnkproduction-site.pages.dev` (the name may differ). Check it there first.
 
-## 2. Current DNS (checked 2026-12-02)
+## 2. Current DNS (checked 2026-12-02, unchanged 2026-12-04)
 
 Nameservers: `ns1.idwebhost.id`, `ns2.idwebhost.id`.
 
