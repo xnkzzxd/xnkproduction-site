@@ -77,7 +77,7 @@ export default {
 
   apps: {
     eyebrow: { id: 'SC.01 · Aplikasi', en: 'SC.01 · Apps' },
-    title: { id: 'Dua aplikasi. Satu tujuan: Anda fokus melatih.', en: 'Two apps. One goal: you focus on training.' },
+    title: { id: 'Dua aplikasi. Satu tujuan: | Anda fokus melatih.', en: 'Two apps. One goal: | you focus on training.' },
     sub: {
       id: 'Data tiap bisnis terpisah dan milik Anda sendiri. Bisa dibuka di HP dan laptop.',
       en: 'Each business keeps its own data, and it stays yours. Works on phone and laptop.',
@@ -87,7 +87,7 @@ export default {
         key: 'coach',
         name: 'XNK Coach',
         for: { id: 'Untuk personal trainer & studio', en: 'For personal trainers & studios' },
-        title: { id: 'Anda melatih. Sisanya beres.', en: 'You train. The rest is handled.' },
+        title: { id: 'Anda melatih. | Sisanya beres.', en: 'You train. | The rest is handled.' },
         body: {
           id: 'Jadwal, latihan, gizi, progres, dan tagihan klien di satu aplikasi. Coach pakai panel di HP, klien pakai portal di HP mereka.',
           en: 'Schedules, workouts, nutrition, progress and client billing in one app. Coaches use a panel on their phone, clients use a portal on theirs.',
@@ -114,7 +114,7 @@ export default {
         key: 'gymos',
         name: 'XNK Gym OS',
         for: { id: 'Untuk pemilik gym', en: 'For gym owners' },
-        title: { id: 'Kelola gym Anda dari satu sistem.', en: 'Run your gym from one system.' },
+        title: { id: 'Kelola gym Anda | dari satu sistem.', en: 'Run your gym | from one system.' },
         body: {
           id: 'Membership, kasir, check-in QR, PT & kelas, staf, dan laporan owner. Disesuaikan dengan alur kerja gym Anda.',
           en: 'Memberships, point of sale, QR check-in, PT & classes, staff and owner reports. Shaped around how your gym works.',
@@ -143,7 +143,7 @@ export default {
 
   services: {
     eyebrow: { id: 'SC.02 · Bikin bareng XNK', en: 'SC.02 · Build with XNK' },
-    title: { id: 'Butuh situs atau sistem sendiri? Kami kerjakan.', en: 'Need your own site or system? We build it.' },
+    title: { id: 'Butuh situs atau sistem sendiri? | Kami kerjakan.', en: 'Need your own site or system? | We build it.' },
     sub: {
       id: 'Kami berangkat dari video, jadi kami peduli bagaimana usaha Anda terlihat, bukan cuma cara kerjanya.',
       en: 'We started in video, so we care how your business looks, not only how it runs.',
@@ -228,7 +228,7 @@ export default {
 
   story: {
     eyebrow: { id: 'SC.05 · Cerita', en: 'SC.05 · Story' },
-    title: { id: 'Dari arena, ke kamera, ke kode.', en: 'From the arena, to the camera, to code.' },
+    title: { id: 'Dari arena, ke kamera, | ke kode.', en: 'From the arena, to the camera, | to code.' },
     body: [
       {
         id: 'Yandura Jizdan menghabiskan 15 tahun sebagai atlet: juara nasional pencak silat dan senam aerobik, pelatih pencak silat bersertifikat, dan juri atletik nasional.',
@@ -285,7 +285,7 @@ export default {
 
   contactSection: {
     eyebrow: { id: 'SC.07 · Kontak', en: 'SC.07 · Contact' },
-    title: { id: 'Ceritakan kebutuhan Anda.', en: 'Tell us what you need.' },
+    title: { id: 'Ceritakan | kebutuhan Anda.', en: 'Tell us | what you need.' },
     sub: { id: 'Kami balas di WhatsApp, biasanya di hari yang sama.', en: 'We reply on WhatsApp, usually the same day.' },
     wa: { id: 'Chat WhatsApp', en: 'Chat on WhatsApp' },
     email: { id: 'Email', en: 'Email' },
@@ -327,7 +327,7 @@ export default {
       },
     },
     eyebrow: { id: 'XNK Gym OS', en: 'XNK Gym OS' },
-    title: { id: 'Kelola gym Anda. Dari satu sistem.', en: 'Run your gym. From one system.' },
+    title: { id: 'Kelola gym Anda. | Dari satu sistem.', en: 'Run your gym. | From one system.' },
     sub: {
       id: 'Membership, pembayaran, check-in, PT, kelas, kasir, staf, laporan, dan layanan mandiri member. Mengikuti cara gym Anda bekerja.',
       en: 'Memberships, payments, check-in, PT, classes, POS, staff, reports and member self-service. Built around how your gym already works.',

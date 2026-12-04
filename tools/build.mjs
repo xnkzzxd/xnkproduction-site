@@ -13,10 +13,14 @@ const src = path.join(root, 'src');
 // ---------- helpers ----------
 const h = (s) => String(s ?? '').replace(/[&<>"']/g, (c) => ({ '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;', "'": '&#39;' }[c]));
 let EN = []; // English strings for the current page, indexed by data-t
-const id = (o) => (typeof o === 'string' ? o : o.id);
+const plain = (s) => String(s).replace(/\s*\|\s*/g, ' ');
+const id = (o) => plain(typeof o === 'string' ? o : o.id);
+/** "lead-in | key part" -> soft grey lead-in + bold key part (emphasis by weight, not colour). */
+const split = (s) => { const [a, b] = String(s).split('|').map((x) => x.trim()); return `<span class="soft">${h(a)}</span> <span class="key">${h(b)}</span>`; };
 /** Translatable text: renders Indonesian, registers English for the toggle. */
 const t = (o, tag = 'span', attrs = '') => {
   if (typeof o === 'string') return tag ? `<${tag}${attrs}>${h(o)}</${tag}>` : h(o);
+  if (o.id.includes('|')) { const k = EN.push(o.en) - 1; return `<${tag || 'span'}${attrs} data-th="${k}">${split(o.id)}</${tag || 'span'}>`; }
   const k = EN.push(o.en) - 1;
   return `<${tag || 'span'}${attrs} data-t="${k}">${h(o.id)}</${tag || 'span'}>`;
 };
@@ -70,8 +74,8 @@ function head({ title, description, pathName, og = '/assets/og.png', jsonld = []
 <title>${h(id(title))}</title>
 <meta name="description" content="${h(id(description))}">
 <link rel="canonical" href="${url}">
-<meta name="theme-color" content="#0A0A0A">
-<meta name="color-scheme" content="dark">
+<meta name="theme-color" content="#000000">
+<meta name="color-scheme" content="light">
 <link rel="icon" href="/favicon.ico" sizes="any">
 <link rel="icon" href="/favicon.svg" type="image/svg+xml">
 <link rel="apple-touch-icon" href="/apple-touch-icon.png">
@@ -90,7 +94,7 @@ function head({ title, description, pathName, og = '/assets/og.png', jsonld = []
 <meta name="twitter:title" content="${h(id(title))}">
 <meta name="twitter:description" content="${h(id(description))}">
 <meta name="twitter:image" content="${C.site.url}${og}">
-<link rel="preload" href="/assets/fonts/inter-tight.woff2" as="font" type="font/woff2" crossorigin>
+<link rel="preload" href="/assets/fonts/inter.woff2" as="font" type="font/woff2" crossorigin>
 <link rel="stylesheet" href="/assets/site.css?v=${ver}">
 ${jsonld.map((j) => `<script type="application/ld+json">${JSON.stringify(j)}</script>`).join('\n')}
 <script defer src="/assets/site.js?v=${ver}"></script>
@@ -101,7 +105,7 @@ ${analytics}
 function nav(home = true) {
   const pre = home ? '' : '/';
   return `<a class="skip" href="#main">${t({ id: 'Langsung ke isi', en: 'Skip to content' }, '')}</a>
-<header class="nav" id="top">
+<header class="nav ink" id="top">
   <div class="nav-in">
     <a class="brand" href="/" aria-label="XNK">${mark()}<span>XNK</span><span class="rec" aria-hidden="true"><i></i>REC</span></a>
     <nav class="links" aria-label="Menu">
@@ -109,21 +113,21 @@ function nav(home = true) {
     </nav>
     <div class="nav-act">
       <button class="lang" type="button" aria-label="Bahasa / Language"><b data-l="id">ID</b><span>/</span><b data-l="en">EN</b></button>
-      <a class="btn btn-sm btn-red mag" ${waAttr('umum')}>${icon('wa')}${t({ id: 'Chat', en: 'Chat' }, '')}</a>
+      <a class="btn btn-sm btn-primary mag" ${waAttr('umum')}>${icon('wa')}${t({ id: 'Chat', en: 'Chat' }, '')}</a>
       <button class="menu-btn" type="button" aria-label="Menu" aria-expanded="false" aria-controls="menu">${icon('menu')}</button>
     </div>
   </div>
 </header>
-<div class="menu" id="menu" hidden>
+<div class="menu ink" id="menu" hidden>
   <button class="menu-x" type="button" aria-label="Tutup">${icon('close')}</button>
   <nav>${C.nav.map((n, i) => `<a href="${pre}${n.href}" style="--i:${i}">${t(n.label, '')}</a>`).join('')}</nav>
-  <a class="btn btn-red btn-lg" ${waAttr('umum')}>${icon('wa')}${t(C.hero.ctaMain, '')}</a>
+  <a class="btn btn-primary btn-lg" ${waAttr('umum')}>${icon('wa')}${t(C.hero.ctaMain, '')}</a>
 </div>`;
 }
 
 function footer() {
   const lab = (l) => (typeof l === 'string' ? h(l) : t(l, ''));
-  return `<footer class="foot">
+  return `<footer class="foot ink">
   <div class="wrap">
     <div class="foot-top">
       <div class="foot-brand">
@@ -168,7 +172,7 @@ function hero() {
   const tile = (x) => x.shot
     ? `<figure class="tile tile-phone">${img(`shots/${x.shot}.webp`, '', 780, 1688)}</figure>`
     : `<figure class="tile">${frameImg(x.v, x.n, 'sm', '')}</figure>`;
-  return `<section class="hero" aria-labelledby="hero-title">
+  return `<section class="hero ink" aria-labelledby="hero-title">
   <div class="montage" aria-hidden="true">
     ${cols.map((c, i) => `<div class="mcol mcol-${i}"><div class="mtrack">${c.map(tile).join('')}${c.map(tile).join('')}</div></div>`).join('')}
   </div>
@@ -179,7 +183,7 @@ function hero() {
     <h1 id="hero-title" class="hero-title" data-split="${k}">${split(words.id)}</h1>
     <p class="hero-sub">${t(C.hero.sub, '')}</p>
     <div class="hero-cta">
-      <a class="btn btn-red btn-lg mag" ${waAttr('umum')}>${icon('wa')}${t(C.hero.ctaMain, '')}</a>
+      <a class="btn btn-primary btn-lg mag" ${waAttr('umum')}>${icon('wa')}${t(C.hero.ctaMain, '')}</a>
       <a class="btn btn-ghost btn-lg" href="#aplikasi">${t(C.hero.ctaApps, '')}${icon('arrow')}</a>
     </div>
   </div>
@@ -216,7 +220,7 @@ function apps() {
           <p class="price mono">${t(a.price, '')}</p>
           ${a.usedBy ? `<p class="used">${icon('check')}${t(a.usedBy, '')}</p>` : ''}
           <div class="row">
-            <a class="btn btn-red mag" ${waAttr(a.wa)}>${icon('wa')}${t(a.waLabel, '')}</a>
+            <a class="btn btn-primary mag" ${waAttr(a.wa)}>${icon('wa')}${t(a.waLabel, '')}</a>
             ${a.links.map((l) => `<a class="btn btn-ghost" href="${h(l.href)}"${ext(l.href)}>${t(l.label, '')}${icon('arrow')}</a>`).join('')}
           </div>
         </div>
@@ -278,7 +282,7 @@ function videoSec() {
   const V = C.video;
   // showreel montage: one real frame per video, a different one than its cover
   const reel = V.items.map((v, i) => frameImg(v, v.frames.find((n) => n !== v.frame) || v.frame, 'md', '', `--i:${i};`)).join('');
-  return `<section class="sec video" id="video" aria-labelledby="vid-h">
+  return `<section class="sec video ink" id="video" aria-labelledby="vid-h">
   <div class="wrap">
     ${sectionHead(V).replace('<h2>', '<h2 id="vid-h">')}
     <div class="reel rv" ${C.site.showreelId ? `data-yt="${h(C.site.showreelId)}"` : ''}>
@@ -338,17 +342,17 @@ function contact() {
   const K = C.contactSection;
   return `<section class="sec" id="kontak" aria-labelledby="ct-h">
   <div class="wrap">
-    <div class="cta rv">
+    <div class="cta ink rv">
       <div class="glow" aria-hidden="true"></div>
       <p class="eyebrow mono">${t(K.eyebrow, '')}</p>
       <h2 id="ct-h">${t(K.title, '')}</h2>
       <p class="lead">${t(K.sub, '')}</p>
       <div class="row center-row">
-        <a class="btn btn-red btn-lg mag" ${waAttr('umum')}>${icon('wa')}${t(K.wa, '')}</a>
+        <a class="btn btn-primary btn-lg mag" ${waAttr('umum')}>${icon('wa')}${t(K.wa, '')}</a>
         <a class="btn btn-ghost btn-lg" href="mailto:${C.contact.email}">${icon('mail')}${t(K.email, '')}</a>
         <a class="btn btn-ghost btn-lg" href="${C.contact.instagram}" target="_blank" rel="noopener">${icon('ig')}${h(C.contact.instagramHandle)}</a>
       </div>
-      <p class="mono muted">+${C.contact.whatsapp.replace(/^62(\d{3})(\d{4})(\d+)/, '62 $1-$2-$3')} · ${h(C.contact.email)}</p>
+      <p class="mono muted cta-contact">+${C.contact.whatsapp.replace(/^62(\d{3})(\d{4})(\d+)/, '62 $1-$2-$3')} · ${h(C.contact.email)}</p>
     </div>
   </div>
 </section>`;
@@ -393,14 +397,14 @@ function gymosPage() {
   const body = `<body class="page-gymos">
 ${nav(false)}
 <main id="main">
-<section class="hero hero-sm">
+<section class="hero hero-sm ink">
   <div class="grain" aria-hidden="true"></div>
   <div class="wrap hero-in">
     <p class="eyebrow mono hero-eye"><span class="dot dot-green"></span>${t(G.eyebrow, '')}</p>
     <h1 class="hero-title hero-title-sm">${t(G.title, '')}</h1>
     <p class="hero-sub">${t(G.sub, '')}</p>
     <div class="hero-cta">
-      <a class="btn btn-green btn-lg mag" ${waAttr('gymos')}>${icon('wa')}${t({ id: 'Konsultasi gratis', en: 'Free consultation' }, '')}</a>
+      <a class="btn btn-primary btn-lg mag" ${waAttr('gymos')}>${icon('wa')}${t({ id: 'Konsultasi gratis', en: 'Free consultation' }, '')}</a>
       <a class="btn btn-ghost btn-lg" href="#demo">${t({ id: 'Coba demo', en: 'Try the demo' }, '')}${icon('arrow')}</a>
     </div>
   </div>
@@ -437,7 +441,7 @@ ${nav(false)}
         <ul>${p.items.map((x) => `<li>${icon('check')}${t(x, '')}</li>`).join('')}</ul>
       </article>`).join('')}
     </div>
-    <p class="center"><a class="btn btn-green btn-lg mag" ${waAttr('gymos')}>${icon('wa')}${t({ id: 'Konsultasi gratis via WhatsApp', en: 'Free consultation on WhatsApp' }, '')}</a></p>
+    <p class="center"><a class="btn btn-primary btn-lg mag" ${waAttr('gymos')}>${icon('wa')}${t({ id: 'Konsultasi gratis via WhatsApp', en: 'Free consultation on WhatsApp' }, '')}</a></p>
   </div>
 </section>
 
@@ -457,8 +461,8 @@ ${nav(false)}
   </div>
 </section>
 
-<section class="sec"><div class="wrap"><div class="cta rv"><div class="glow glow-green" aria-hidden="true"></div><h2>${t(G.ctaTitle, '')}</h2>
-  <div class="row center-row"><a class="btn btn-green btn-lg mag" ${waAttr('gymos')}>${icon('wa')}${t(C.contactSection.wa, '')}</a><a class="btn btn-ghost btn-lg" href="/">${t({ id: 'Kembali ke XNK', en: 'Back to XNK' }, '')}</a></div></div></div></section>
+<section class="sec"><div class="wrap"><div class="cta ink rv"><div class="glow glow-green" aria-hidden="true"></div><h2>${t(G.ctaTitle, '')}</h2>
+  <div class="row center-row"><a class="btn btn-primary btn-lg mag" ${waAttr('gymos')}>${icon('wa')}${t(C.contactSection.wa, '')}</a><a class="btn btn-ghost btn-lg" href="/">${t({ id: 'Kembali ke XNK', en: 'Back to XNK' }, '')}</a></div></div></div></section>
 </main>
 ${footer()}`;
   const ld = { ...appsLd[1], offers: { '@type': 'Offer', price: '299000', priceCurrency: 'IDR', description: 'Setup Rp 4.500.000 + Rp 299.000/bulan' } };
@@ -491,7 +495,7 @@ ${nav(false)}
   <div class="wrap narrow center">
     <p class="mono nf-code"><span class="dot"></span>404 · NO SIGNAL</p>
     <h1 class="page-h">${t({ id: 'Halaman ini tidak ada.', en: 'This page does not exist.' }, '')}</h1>
-    <p class="row center-row"><a class="btn btn-red" href="/">${t({ id: 'Ke beranda', en: 'Go home' }, '')}</a></p>
+    <p class="row center-row"><a class="btn btn-primary" href="/">${t({ id: 'Ke beranda', en: 'Go home' }, '')}</a></p>
   </div>
 </main>
 ${footer()}`;

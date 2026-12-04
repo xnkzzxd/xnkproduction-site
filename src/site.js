@@ -27,6 +27,15 @@
       if (!orig.has(el)) orig.set(el, el.textContent);
       el.textContent = lang === 'en' ? data.en[+el.dataset.t] : orig.get(el);
     });
+    $$('[data-th]').forEach((el) => {
+      if (!orig.has(el)) orig.set(el, el.innerHTML);
+      if (lang === 'en') {
+        const [a, b] = data.en[+el.dataset.th].split('|').map((x) => x.trim());
+        const soft = d.createElement('span'); soft.className = 'soft'; soft.textContent = a;
+        const key = d.createElement('span'); key.className = 'key'; key.textContent = b;
+        el.replaceChildren(soft, ' ', key);
+      } else el.innerHTML = orig.get(el);
+    });
     $$('[data-split]').forEach((el) => {
       if (!orig.has(el)) orig.set(el, el.innerHTML);
       if (lang === 'en') el.innerHTML = data.en[+el.dataset.split].split(' ').map((w) => `<span class="w"><span>${w.replace(/[&<>]/g, '')}</span></span>`).join(' ');

@@ -10,7 +10,7 @@ import { execFileSync } from 'node:child_process';
 import { playwright } from './pw.mjs';
 
 const root = path.resolve(path.dirname(fileURLToPath(import.meta.url)), '..');
-const font = pathToFileURL(path.join(root, 'src/assets/fonts/inter-tight.woff2')).href;
+const font = pathToFileURL(path.join(root, 'src/assets/fonts/inter.woff2')).href;
 const out = path.join(root, 'src/assets/img/shots');
 
 const I = {
@@ -48,7 +48,7 @@ body{width:1440px;height:806px;overflow:hidden;background:#F5F5F5;font-family:I,
 .logo{display:flex;align-items:center;gap:10px;font-weight:800;font-size:15px;padding:4px 8px 22px}
 .nav{display:flex;align-items:center;gap:12px;padding:11px 12px;border-radius:12px;color:#4A4A4A;font-weight:600;font-size:13.5px}
 .nav.on{background:#0A0A0A;color:#fff;box-shadow:0 8px 18px -8px rgba(0,0,0,.5)}
-.side .sp{flex:1}.nav.lo{color:#D91F26}
+.side .sp{flex:1}.nav.lo{color:#C4261B}
 .rail{width:84px;background:#fff;border-right:1px solid #EFEFEF;display:flex;flex-direction:column;align-items:center;padding:18px 0;gap:6px}
 .ri{width:64px;padding:9px 0;border-radius:12px;display:flex;flex-direction:column;align-items:center;gap:5px;font-size:10.5px;font-weight:600;color:#666}
 .ri.on{background:#0A0A0A;color:#fff}
@@ -82,7 +82,7 @@ h1{font-size:26px;font-weight:800;letter-spacing:-.02em}
 const page = (body) => `<!doctype html><html><head><meta charset="utf-8"><style>${css}</style></head><body>${body}</body></html>`;
 const side = (on, items) => `<aside class="side"><div class="logo">${MARK}XNK Gym OS</div>${items.map(([n, l]) => `<div class="nav${l === on ? ' on' : ''}">${ic(n)}${l}</div>`).join('')}<div class="sp"></div><div class="nav lo">${ic('out')}Logout</div></aside>`;
 const ownerNav = [['home', 'Ringkasan'], ['money', 'Keuangan'], ['users', 'Member'], ['tag', 'Produk & Kelas'], ['chart', 'Laporan'], ['gear', 'Settings']];
-const rail = (on) => `<aside class="rail">${MARK.replace('width="22"', 'width="26"')}<div style="height:16px"></div>${[['grid', 'Dashboard'], ['plus', 'Registrasi'], ['box', 'Paket'], ['cart', 'POS'], ['qr', 'Check-in'], ['db', 'Data']].map(([n, l]) => `<div class="ri${l === on ? ' on' : ''}">${ic(n, 20)}${l}</div>`).join('')}<div style="flex:1"></div><div class="ri" style="color:#D91F26">${ic('out', 20)}Logout</div></aside>`;
+const rail = (on) => `<aside class="rail">${MARK.replace('width="22"', 'width="26"')}<div style="height:16px"></div>${[['grid', 'Dashboard'], ['plus', 'Registrasi'], ['box', 'Paket'], ['cart', 'POS'], ['qr', 'Check-in'], ['db', 'Data']].map(([n, l]) => `<div class="ri${l === on ? ' on' : ''}">${ic(n, 20)}${l}</div>`).join('')}<div style="flex:1"></div><div class="ri" style="color:#C4261B">${ic('out', 20)}Logout</div></aside>`;
 const ini = (n) => n.split(' ').map((w) => w[0]).join('').slice(0, 2);
 
 // ---------- owner: ringkasan ----------

@@ -7,3 +7,4 @@ node_modules/
 .frame.jpg
 .gymos-*.png
 preview/
+.before/
