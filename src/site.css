@@ -412,6 +412,30 @@ html[lang="en"] .foot-tag { font-family: var(--display); font-weight: 400; text-
 .nf-code { display: inline-flex; gap: 10px; align-items: center; color: var(--fg-3); }
 .nf .row { margin-top: 28px; }
 
+/* ---------- product sub-brands (owner decision 4 Dec 2026) ----------
+   XNK Coach is its own brand: red #D91F26 accent, Inter Tight headings, JetBrains Mono labels.
+   XNK Gym OS keeps its own green #30D158 as a state accent. Only inside their own sections;
+   the rest of the site stays XNK black and white. */
+@font-face { font-family: "Inter Tight"; src: url("/assets/fonts/inter-tight.woff2") format("woff2"); font-weight: 400 900; font-display: swap; }
+@font-face { font-family: "JetBrains Mono"; src: url("/assets/fonts/jetbrains-mono.woff2") format("woff2"); font-weight: 400 700; font-display: swap; }
+.app-coach { --accent: #D91F26; }
+.app-coach h3, .app-coach .step { font-family: "Inter Tight", var(--sans); }
+.app-coach .app-head h3 { font-weight: 850; letter-spacing: -.035em; }
+.app-coach .mono { font-family: "JetBrains Mono", ui-monospace, monospace; font-weight: 600; letter-spacing: .1em; }
+.app-coach .pip { background: var(--accent); border-radius: 2px; }
+.app-coach .app-head .key { color: var(--accent); }
+.app-coach .steps { border-top-color: var(--accent); }
+.app-coach .step.on .step-n { color: var(--accent); }
+.app-coach .btn-primary { background: var(--accent); border-color: var(--accent); color: #fff; }
+@media (hover: hover) { .app-coach .btn-primary:hover { background: #B8191F; border-color: #B8191F; color: #fff; } }
+
+.app-gymos, .page-gymos { --accent: #30D158; --accent-ink: #1B7A37; }
+.app-gymos .pip, .page-gymos .dot-green { background: var(--accent); }
+.app-gymos .step.on .step-n, .page-gymos .feat .step-n { color: var(--accent-ink); }
+.app-gymos .used .i, .page-gymos .pcard li .i { color: var(--accent-ink); }
+.page-gymos .pcard-on .i { color: var(--accent); }
+.page-gymos .hero .dot-green { background: var(--accent); }
+
 /* ---------- keyframes ---------- */
 @keyframes rise { to { transform: none; } }
 @keyframes up { to { opacity: 1; transform: none; } }
