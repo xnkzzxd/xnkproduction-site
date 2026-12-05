@@ -7,7 +7,8 @@
 - [x] Live at https://xnkproduction-site.pages.dev
 - [x] Zone `xnkproduction.web.id` added to Cloudflare (status: pending until nameservers change)
 - [x] Custom domains `xnkproduction.web.id` and `www.xnkproduction.web.id` attached to the Pages project
-- [ ] DNS records in the Cloudflare zone (dashboard → xnkproduction.web.id → DNS → Records):
+- [x] (2026-12-05, script) CNAMEs `admin` / `owner` / `member` are in the zone as DNS only. Root `@` and `www` are created by Pages once the zone is Active.
+- [ ] DNS records in the Cloudflare zone (reference) (dashboard → xnkproduction.web.id → DNS → Records):
 
   | Type | Name | Target | Proxy |
   | --- | --- | --- | --- |
@@ -20,6 +21,22 @@
 - [ ] At idwebhost, change the nameservers to **`kate.ns.cloudflare.com`** and **`mitchell.ns.cloudflare.com`**
 - [ ] Wait for the zone to show **Active**, then check `xnkproduction.web.id`, `www.`, `admin.`, `owner.`, `member.`
 - [ ] Roll the API token and the R2 access key that were pasted in chat
+
+## Automated: `tools/cloudflare_setup.py`
+
+Covers the Cloudflare side (Pages project check, zone, DNS records, custom domains, verification). Stdlib Python, idempotent.
+
+```
+python3 tools/cloudflare_setup.py                 # dry run (default): prints what it would change
+python3 tools/cloudflare_setup.py --apply         # makes the changes, including deleting the old root A records
+python3 tools/cloudflare_setup.py --only verify   # one step: pages | dns | domains | verify
+```
+
+- Token: set `CF_API_TOKEN` (never commit it), with scopes Zone:Edit, DNS:Edit, Cloudflare Pages:Edit, Account settings:Read. In the cloud session the proxy injects it, so leave it unset.
+- It deletes the four root A records (185.199.108-111.153) only after re-reading the zone and confirming `admin`, `owner`, `member` CNAMEs to `jiz-dan.github.io` exist as DNS only. It prints the records first.
+- Custom domains are added only once the zone is **Active**; re-run with `--apply` after the nameserver change.
+- Not automatable: the nameserver change at idwebhost (no API known). The script prints the two Cloudflare nameservers.
+- Older helper `tools/cf-dns.py` does a similar DNS pass; prefer this script.
 
 ## 1. Connect the repo (one time, about 2 minutes)
 
