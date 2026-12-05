@@ -192,6 +192,25 @@ if want('domains'):
                      f'add domain {name}')
         else:
             print(f'WAIT    {name} not attached yet')
+    # Pages only creates these itself if the zone was already Active when the domain was added
+    if zstatus == 'active' and zid:
+        recs = must(cf('GET', f'/zones/{zid}/dns_records?per_page=200'), 'list DNS records')
+        for name in (DOMAIN, f'www.{DOMAIN}'):
+            cur = [r for r in recs if r['name'] == name and r['type'] == 'CNAME' and r['content'] == pages_dev]
+            if cur and cur[0]['proxied']:
+                print(f'ok      CNAME {name} -> {pages_dev} (proxied)')
+                continue
+            clash = [r for r in recs if r['name'] == name and r['type'] in ('A', 'AAAA', 'CNAME') and r not in cur]
+            if clash:
+                print(f'WARNING {name} has conflicting records; resolve by hand')
+                continue
+            act(f'{"set proxied" if cur else "create"} CNAME {name} -> {pages_dev} (proxied)')
+            if APPLY:
+                if cur:
+                    must(cf('PATCH', f'/zones/{zid}/dns_records/{cur[0]["id"]}', {'proxied': True}), name)
+                else:
+                    must(cf('POST', f'/zones/{zid}/dns_records',
+                            {'type': 'CNAME', 'name': name, 'content': pages_dev, 'proxied': True, 'ttl': 1}), name)
 
 # ---- 4. verify ----
 if want('verify'):
