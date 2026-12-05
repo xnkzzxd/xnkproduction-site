@@ -57,6 +57,24 @@ for (const [name, vp, dpr] of sizes) {
     if (over.scroll || over.o.length) bad(`sideways overflow: ${JSON.stringify(over)}`);
     const small = await page.evaluate(() => [...document.querySelectorAll('a,button')].filter((e) => { const r = e.getBoundingClientRect(); return r.width && r.height && r.height < 40 && !e.closest('.foot,.record,.quote,.prose,.foot-bot,.skip'); }).map((e) => (e.textContent || e.className).trim().slice(0, 30)).slice(0, 6));
     if (small.length && name === 'phone') bad('touch targets under 40px: ' + small.join(' | '));
+    // text contrast (WCAG AA: 4.5:1, large text 3:1) against the real background
+    const lowContrast = await page.evaluate(() => {
+      const rgb = (c) => (c.match(/[\d.]+/g) || []).map(Number);
+      const lum = ([r, g, b]) => { const f = (c) => { c /= 255; return c <= .03928 ? c / 12.92 : Math.pow((c + .055) / 1.055, 2.4); }; return .2126 * f(r) + .7152 * f(g) + .0722 * f(b); };
+      const bgOf = (el) => { for (let e = el; e; e = e.parentElement) { const cs = getComputedStyle(e); const v = rgb(cs.backgroundColor); if (v.length >= 3 && (v.length < 4 || v[3] > .5)) return v; if (cs.backgroundImage !== 'none' && e.tagName !== 'BODY') return null; } return [250, 250, 249]; };
+      const out = [], seen = new Set(), w = document.createTreeWalker(document.body, NodeFilter.SHOW_TEXT);
+      while (w.nextNode()) {
+        const el = w.currentNode.parentElement; if (!w.currentNode.textContent.trim() || seen.has(el)) continue; seen.add(el);
+        const cs = getComputedStyle(el); if (cs.display === 'none' || el.closest('[hidden],.menu,dialog,.montage,.skip') || !el.getBoundingClientRect().width) continue;
+        const bg = bgOf(el); if (!bg) continue;
+        const fg = rgb(cs.color), a = fg[3] ?? 1, mix = fg.slice(0, 3).map((c, i) => c * a + bg[i] * (1 - a));
+        const L1 = lum(mix), L2 = lum(bg), cr = (Math.max(L1, L2) + .05) / (Math.min(L1, L2) + .05);
+        const size = parseFloat(cs.fontSize), large = size >= 24 || (size >= 18.66 && +cs.fontWeight >= 700);
+        if (cr < (large ? 3 : 4.5)) out.push(cr.toFixed(2) + ' "' + el.textContent.trim().slice(0, 30) + '"');
+      }
+      return out.slice(0, 6);
+    });
+    if (lowContrast.length) bad('low text contrast: ' + lowContrast.join(' | '));
     if (errors.length) bad('errors: ' + errors.join(' | '));
     if (missing.length) bad('missing files: ' + missing.join(' | '));
     const slug = p === '/' ? 'home' : p.replace(/\//g, '');

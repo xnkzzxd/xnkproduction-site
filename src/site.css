@@ -17,8 +17,8 @@
   --bg: var(--paper);
   --card: var(--white);
   --fg: var(--black);
-  --fg-2: var(--grey);
-  --fg-3: #77776F;
+  --fg-2: #3D3D39;
+  --fg-3: var(--grey);
   --line: var(--rule);
   --edge: var(--black);
   --r: 4px;
