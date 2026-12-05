@@ -1,14 +1,14 @@
 # Deploy to Cloudflare Pages and switch the domain
 
-## Status (2026-12-04)
+## Status (2026-12-05)
 
 - [x] Site pushed to `xnkzzxd/xnkproduction-site`, branch `main`
 - [x] Cloudflare Pages project `xnkproduction-site`, connected to GitHub (every push to `main` deploys)
 - [x] Live at https://xnkproduction-site.pages.dev
-- [x] Zone `xnkproduction.web.id` added to Cloudflare (status: pending until nameservers change)
-- [x] Custom domains `xnkproduction.web.id` and `www.xnkproduction.web.id` attached to the Pages project
+- [x] Zone `xnkproduction.web.id` added to Cloudflare, Active
+- [x] Custom domains `xnkproduction.web.id` and `www.xnkproduction.web.id` attached to the Pages project, both active
 - [x] (2026-12-05, script) CNAMEs `admin` / `owner` / `member` are in the zone as DNS only. Root `@` and `www` are created by Pages once the zone is Active.
-- [ ] DNS records in the Cloudflare zone (reference) (dashboard → xnkproduction.web.id → DNS → Records):
+- [x] DNS records in the Cloudflare zone (reference) (dashboard → xnkproduction.web.id → DNS → Records):
 
   | Type | Name | Target | Proxy |
   | --- | --- | --- | --- |
@@ -18,9 +18,9 @@
   | CNAME | `@` | `xnkproduction-site.pages.dev` | Proxied (add if Pages did not create it) |
   | CNAME | `www` | `xnkproduction-site.pages.dev` | Proxied (add if Pages did not create it) |
 
-- [ ] At idwebhost, change the nameservers to **`kate.ns.cloudflare.com`** and **`mitchell.ns.cloudflare.com`**
-- [ ] Wait for the zone to show **Active**, then check `xnkproduction.web.id`, `www.`, `admin.`, `owner.`, `member.`
-- [ ] Roll the API token and the R2 access key that were pasted in chat
+- [x] At idwebhost, change the nameservers to **`kate.ns.cloudflare.com`** and **`mitchell.ns.cloudflare.com`**
+- [x] (2026-12-05: all five return 200) Zone Active; checked `xnkproduction.web.id`, `www.`, `admin.`, `owner.`, `member.`
+- [ ] Roll the R2 access key that was pasted in chat (R2 is not enabled on this Cloudflare account, so roll it where it was created). The old account token "Claude" was rolled 2026-12-05; roll the current Pages + DNS token too if it was ever pasted anywhere
 
 ## Automated: `tools/cloudflare_setup.py`
 
