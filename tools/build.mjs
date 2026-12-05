@@ -232,7 +232,7 @@ function apps() {
 
 function services() {
   const S = C.services;
-  return `<section class="sec" id="layanan" aria-labelledby="svc-h">
+  return `<section class="sec ink" id="layanan" aria-labelledby="svc-h">
   <div class="wrap">
     ${sectionHead(S).replace('<h2>', '<h2 id="svc-h">')}
     <div class="svc-grid">
@@ -340,20 +340,17 @@ function testimonials() {
 
 function contact() {
   const K = C.contactSection;
-  return `<section class="sec" id="kontak" aria-labelledby="ct-h">
-  <div class="wrap">
-    <div class="cta ink rv">
-      <div class="glow" aria-hidden="true"></div>
-      <p class="eyebrow mono">${t(K.eyebrow, '')}</p>
-      <h2 id="ct-h">${t(K.title, '')}</h2>
-      <p class="lead">${t(K.sub, '')}</p>
-      <div class="row center-row">
-        <a class="btn btn-primary btn-lg mag" ${waAttr('umum')}>${icon('wa')}${t(K.wa, '')}</a>
-        <a class="btn btn-ghost btn-lg" href="mailto:${C.contact.email}">${icon('mail')}${t(K.email, '')}</a>
-        <a class="btn btn-ghost btn-lg" href="${C.contact.instagram}" target="_blank" rel="noopener">${icon('ig')}${h(C.contact.instagramHandle)}</a>
-      </div>
-      <p class="mono muted cta-contact">+${C.contact.whatsapp.replace(/^62(\d{3})(\d{4})(\d+)/, '62 $1-$2-$3')} · ${h(C.contact.email)}</p>
+  return `<section class="close ink" id="kontak" aria-labelledby="ct-h" data-bg="${h(C.hero.title.en.replace(/\.$/, ''))}">
+  <div class="wrap narrow rv">
+    <p class="eyebrow mono">${t(K.eyebrow, '')}</p>
+    <h2 id="ct-h">${t(K.title, '')}</h2>
+    <p class="lead">${t(K.sub, '')}</p>
+    <div class="row center-row">
+      <a class="btn btn-primary btn-lg mag" ${waAttr('umum')}>${icon('wa')}${t(K.wa, '')}</a>
+      <a class="btn btn-ghost btn-lg" href="mailto:${C.contact.email}">${icon('mail')}${t(K.email, '')}</a>
+      <a class="btn btn-ghost btn-lg" href="${C.contact.instagram}" target="_blank" rel="noopener">${icon('ig')}${h(C.contact.instagramHandle)}</a>
     </div>
+    <p class="mono muted cta-contact">+${C.contact.whatsapp.replace(/^62(\d{3})(\d{4})(\d+)/, '62 $1-$2-$3')} · ${h(C.contact.email)}</p>
   </div>
 </section>`;
 }
