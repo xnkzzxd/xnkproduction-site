@@ -17,8 +17,8 @@
   --bg: var(--paper);
   --card: var(--white);
   --fg: var(--black);
-  --fg-2: #3D3D39;
-  --fg-3: var(--grey);
+  --fg-2: var(--black); /* owner rule: no grey text on white */
+  --fg-3: var(--black);
   --line: var(--rule);
   --edge: var(--black);
   --r: 4px;
@@ -71,8 +71,8 @@ ul, ol { padding: 0; list-style: none; }
 .skip { position: absolute; left: -999px; top: 8px; z-index: 100; background: var(--black); color: var(--paper); padding: 10px 14px; border-radius: var(--r); }
 .skip:focus { left: 8px; }
 /* emphasis by weight, not colour: soft lead-in, bold key part */
-.soft { color: var(--fg-3); font-weight: inherit; }
-.ink .soft { color: var(--fg-3); }
+.soft { color: var(--fg); font-weight: 400; }
+.ink .soft { color: var(--fg-3); font-weight: inherit; }
 .key { font-weight: inherit; }
 
 /* ---------- buttons ---------- */

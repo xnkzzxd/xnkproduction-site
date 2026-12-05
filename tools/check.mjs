@@ -71,6 +71,9 @@ for (const [name, vp, dpr] of sizes) {
         const L1 = lum(mix), L2 = lum(bg), cr = (Math.max(L1, L2) + .05) / (Math.min(L1, L2) + .05);
         const size = parseFloat(cs.fontSize), large = size >= 24 || (size >= 18.66 && +cs.fontWeight >= 700);
         if (cr < (large ? 3 : 4.5)) out.push(cr.toFixed(2) + ' "' + el.textContent.trim().slice(0, 30) + '"');
+        // owner rule: no grey text on a light background (black only; brand colours of sub-brands allowed)
+        const light = (bg[0] + bg[1] + bg[2]) / 3 > 200, spread = Math.max(...mix) - Math.min(...mix);
+        if (light && spread < 24 && (mix[0] + mix[1] + mix[2]) > 0) out.push('grey on white "' + el.textContent.trim().slice(0, 30) + '"');
       }
       return out.slice(0, 6);
     });
