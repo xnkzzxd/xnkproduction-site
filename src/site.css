@@ -413,7 +413,7 @@ html[lang="en"] .foot-tag { font-family: var(--display); font-weight: 400; text-
 .nf-code { display: inline-flex; gap: 10px; align-items: center; color: var(--fg-3); }
 .nf .row { margin-top: 28px; }
 
-/* ---------- xnk.web.id card language: rounded white cards, soft borders, black feature cards ---------- */
+/* ---------- XNK Coach landing card language: rounded white cards, soft borders, black feature cards ---------- */
 .svc, .site, .tst, .record, .role, .pcard, .demo { border: 1px solid var(--line); border-radius: var(--r); box-shadow: 0 1px 2px rgba(0,0,0,.04); }
 .ink .svc, .ink .site, .ink .tst { border-color: var(--line); box-shadow: none; }
 @media (hover: hover) {
@@ -441,13 +441,13 @@ html[lang="en"] .foot-tag { font-family: var(--display); font-weight: 400; text-
 .mq { font-family: var(--sans); font-weight: 600; font-size: .8rem; letter-spacing: .14em; color: var(--fg); }
 .mq i { color: var(--fg); }
 
-/* stats strip under the hero, like xnk.web.id */
+/* stats strip under the hero, like the XNK Coach landing */
 .proof { border-radius: 0; border: 0; border-top: 1px solid var(--line); background: transparent; gap: 0; margin-top: 36px; }
 .proof-i { background: transparent; border-left: 0; border-right: 1px solid var(--line); padding: 20px 16px; }
 .proof-i:last-child { border-right: 0; }
 @media (max-width: 767px) { .proof-i:nth-child(2) { border-right: 0; } .proof-i:nth-child(-n+2) { border-bottom: 1px solid var(--line); } }
 
-/* sections alternate black and paper, like xnk.web.id */
+/* sections alternate black and paper, like the XNK Coach landing */
 #layanan { background: var(--black); }
 
 /* closing section: full-bleed black with giant outlined English keyword behind (Anton) */

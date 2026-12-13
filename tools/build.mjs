@@ -365,7 +365,7 @@ const brandLd = {
 const appsLd = C.apps.items.map((a) => ({
   '@context': 'https://schema.org', '@type': 'SoftwareApplication', name: a.name, applicationCategory: 'BusinessApplication',
   operatingSystem: 'Web, Android, Windows, macOS', description: a.body.id, author: person,
-  url: a.key === 'coach' ? 'https://xnk.web.id/' : C.site.url + '/gym-os/',
+  url: a.key === 'coach' ? 'https://xnkcoach.id/' : C.site.url + '/gym-os/',
 }));
 const siteLd = { '@context': 'https://schema.org', '@type': 'WebSite', name: 'XNK', url: C.site.url + '/', inLanguage: ['id', 'en'], publisher: { ...person } };
 

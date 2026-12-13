@@ -8,7 +8,7 @@ XNK Coach · XNK Gym OS · Web · Video
 📍 Purwokerto
 👇 xnkproduction.web.id
 ```
-Link order (Linktree or Instagram links): 1. xnkproduction.web.id · 2. WhatsApp · 3. XNK Coach (xnk.web.id) · 4. XNK Gym OS (xnkproduction.web.id/gym-os) · 5. YouTube.
+Link order (Linktree or Instagram links): 1. xnkproduction.web.id · 2. WhatsApp · 3. XNK Coach (xnkcoach.id) · 4. XNK Gym OS (xnkproduction.web.id/gym-os) · 5. YouTube.
 
 ## Instagram @jiz.dan (founder)
 ```
