@@ -99,13 +99,13 @@ export default {
           { id: 'Tagihan, pembayaran, dan laporan keuangan', en: 'Invoices, payments and finance reports' },
           { id: 'Tetap bisa dipakai tanpa sinyal', en: 'Keeps working without signal' },
         ],
-        price: { id: 'Mulai Rp 149rb/bulan · bulan pertama gratis', en: 'From Rp 149k/month · first month free' },
+        price: { id: 'Free 3 klien · Starter Rp 99rb/bulan · coba Pro 14 hari', en: 'Free for 3 clients · Starter Rp 99k/month · 14-day Pro trial' },
         // Satu layar per fitur (urutan sama dengan features). device: 'phone' | 'laptop'.
         device: 'phone',
         shots: ['coach-jadwal', 'klien-latihan', 'klien-makan', 'coach-keuangan', 'klien-hari-ini'],
         links: [
-          { href: 'https://xnk.my.id/demo/', label: { id: 'Coba demo', en: 'Try the demo' } },
-          { href: 'https://xnk.web.id/', label: { id: 'Lihat XNK Coach', en: 'Visit XNK Coach' } },
+          { href: 'https://xnkcoach.id/daftar/', label: { id: 'Daftar gratis', en: 'Sign up free' } },
+          { href: 'https://xnkcoach.id/demo/', label: { id: 'Coba demo', en: 'Try the demo' } },
         ],
         wa: 'coach',
         waLabel: { id: 'Chat soal XNK Coach', en: 'Ask about XNK Coach' },
@@ -183,7 +183,7 @@ export default {
         what: { id: 'Situs web', en: 'Website' } },
       { key: 'abduh-garage', name: 'Abduh Garage', tag: 'klien', url: 'https://abduhgarage.web.id',
         what: { id: 'Landing page bengkel + WhatsApp', en: 'Garage landing page + WhatsApp' } },
-      { key: 'xnk-coach', name: 'XNK Coach', tag: 'produk', url: 'https://xnk.web.id/',
+      { key: 'xnk-coach', name: 'XNK Coach', tag: 'produk', url: 'https://xnkcoach.id/',
         what: { id: 'Aplikasi personal trainer', en: 'Personal trainer app' } },
       { key: 'gym-os', name: 'XNK Gym OS', tag: 'produk', url: '/gym-os/',
         what: { id: 'Sistem manajemen gym', en: 'Gym management system' } },
@@ -296,8 +296,9 @@ export default {
     tagline: { id: 'Dibuat untuk bergerak.', en: 'Made to move.' },
     groups: [
       { title: { id: 'Aplikasi', en: 'Apps' }, links: [
-        { href: 'https://xnk.web.id/', label: 'XNK Coach' },
-        { href: 'https://xnk.my.id/demo/', label: { id: 'Demo XNK Coach', en: 'XNK Coach demo' } },
+        { href: 'https://xnkcoach.id/', label: 'XNK Coach' },
+        { href: 'https://xnkcoach.id/demo/', label: { id: 'Demo XNK Coach', en: 'XNK Coach demo' } },
+        { href: 'https://app.xnkcoach.id/', label: { id: 'XNK Coach · Masuk', en: 'XNK Coach · Sign in' } },
         { href: '/gym-os/', label: 'XNK Gym OS' },
         { href: 'https://owner.xnkproduction.web.id/', label: 'Gym OS · Owner' },
         { href: 'https://admin.xnkproduction.web.id/', label: 'Gym OS · Admin' },
